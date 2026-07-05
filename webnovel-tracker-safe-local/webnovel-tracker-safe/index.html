@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webnovel Pacing Tracker - Safe Local Version</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Safe Local Version</p>
+      <h1>Webnovel Pacing Tracker</h1>
+      <p class="sub">Track chapter pacing, conflict, worldbuilding load, and story momentum.</p>
+    </div>
+    <button id="exportBtn" class="secondary">Export Data</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Add a Chapter</h2>
+      <form id="chapterForm">
+        <label>Chapter Title *</label>
+        <input id="title" required placeholder="Chapter 10 - A Quiet Morning" />
+
+        <div class="grid">
+          <div>
+            <label>Word Count *</label>
+            <input id="wordCount" type="number" min="0" required placeholder="1800" />
+          </div>
+          <div>
+            <label>Target Word Count</label>
+            <input id="targetWordCount" type="number" min="0" placeholder="2000" />
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label>Chapter Type *</label>
+            <select id="chapterType" required>
+              <option>Action</option>
+              <option>Dialogue</option>
+              <option>Worldbuilding</option>
+              <option>Character</option>
+              <option>Setup</option>
+              <option>Payoff</option>
+              <option>Transition</option>
+            </select>
+          </div>
+          <div>
+            <label>Conflict Level: <span id="conflictValue">3</span></label>
+            <input id="conflictLevel" type="range" min="1" max="5" value="3" />
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label>Major Event?</label>
+            <select id="majorEvent">
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+          <div>
+            <label>New Worldbuilding Terms</label>
+            <input id="worldTerms" type="number" min="0" value="0" />
+          </div>
+        </div>
+
+        <label>Short Summary</label>
+        <textarea id="summary" rows="4" placeholder="Briefly describe what happens..."></textarea>
+
+        <button type="submit">+ Add Chapter</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Dashboard</h2>
+      <div class="stats" id="stats"></div>
+      <h2>Pacing Feedback</h2>
+      <div id="feedback" class="feedback"></div>
+      <div class="danger-row">
+        <button id="clearBtn" class="danger">Clear All Data</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel wide">
+    <h2>Chapters</h2>
+    <div id="chapterList" class="chapter-list"></div>
+  </section>
+
+  <footer>
+    Data saves in this browser using localStorage. No Java backend, no Vite, no npm needed.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
